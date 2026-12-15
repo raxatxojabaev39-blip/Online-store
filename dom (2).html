@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Store</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            padding: 20px;
+        }
+
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            padding: 10px 15px;
+            width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: #4f46e5;
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .cat-btn {
+            padding: 8px 14px;
+            border: 1px solid #e5e7eb;
+            background: #f9fafb;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            text-transform: capitalize;
+            transition: all 0.2s;
+        }
+
+        .cat-btn:hover, .cat-btn.active {
+            background: #4f46e5;
+            color: white;
+            border-color: #4f46e5;
+        }
+
+        .main {
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+        }
+
+        .wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            width: 72%;
+        }
+
+        .box {
+            background-color: white;
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .photo {
+            width: 100%;
+            height: 160px;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+
+        .title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 6px;
+            display: -webkit-box;
+         
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .desc {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 12px;
+            display: -webkit-box;
+      
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .price {
+            font-size: 16px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .click {
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .click:hover {
+            background-color: #4338ca;
+        }
+
+        .korzina {
+            width: 28%;
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 20px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .korzina-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f3f4f6;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            background: #4f46e5;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+
+        .korzina-items {
+            overflow-y: auto;
+            max-height: 55vh;
+            padding-right: 5px;
+        }
+
+        .korzina-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .korzina-item img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            border-radius: 6px;
+            background: #fff;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-info h4 {
+            font-size: 13px;
+            margin-bottom: 4px;
+            display: -webkit-box;
+           
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .pricetovar {
+            font-size: 13px;
+            font-weight: 600;
+            color: #4f46e5;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .plus, .minus, .delete-btn {
+            border: 1px solid #e5e7eb;
+            background: #f9fafb;
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .plus:hover, .minus:hover {
+            background: #e5e7eb;
+        }
+
+        .delete-btn {
+            color: #ef4444;
+            border-color: #fee2e2;
+            background: #fef2f2;
+            margin-left: auto;
+        }
+
+        .delete-btn:hover {
+            background: #fee2e2;
+        }
+
+        .korzina-footer {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #f3f4f6;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 12px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .checkout-btn:hover {
+            background: #059669;
+        }
+
+        .empty-msg {
+            text-align: center;
+            color: #9ca3af;
+            padding: 30px 0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .main {
+                flex-direction: column;
+            }
+            .wrapper, .korzina {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <input type="text" class="search-input" id="search" placeholder="Search products...">
+        <div class="categories" id="categories">
+            <button class="cat-btn active" data-cat="all">All</button>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="wrapper"></div>
+
+        <div class="korzina">
+            <div class="korzina-header">
+                <h2>Cart</h2>
+                <span class="badge" id="item-count">0 items</span>
+            </div>
+            
+            <div class="korzina-items">
+                <p class="empty-msg">Your cart is empty</p>
+            </div>
+
+            <div class="korzina-footer">
+                <div class="total-row">
+                    <span>Total:</span>
+                    <span>$<span id="total">0.00</span></span>
+                </div>
+                <button class="checkout-btn" id="checkout">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let allProducts = [];
+        let currentCategory = 'all';
+        let korzina = JSON.parse(localStorage.getItem('korzina')) || {};
+
+        const wrapper = document.querySelector(".wrapper");
+        const korzinaItems = document.querySelector(".korzina-items");
+        const searchInput = document.querySelector("#search");
+        const categoriesBox = document.querySelector("#categories");
+
+        fetch('https://fakestoreapi.com/products')
+            .then(response => response.json())
+            .then(data => {
+                allProducts = data;
+                renderCategories(data);
+                renderProducts(data);
+                showKorzina();
+            });
+
+        function renderCategories(products) {
+            const categories = [...new Set(products.map(p => p.category))];
+            categories.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.className = 'cat-btn';
+                btn.dataset.cat = cat;
+                btn.textContent = cat;
+                categoriesBox.appendChild(btn);
+            });
+
+            categoriesBox.addEventListener('click', (e) => {
+                if (e.target.classList.contains('cat-btn')) {
+                    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    currentCategory = e.target.dataset.cat;
+                    filterProducts();
+                }
+            });
+        }
+
+        function filterProducts() {
+            const query = searchInput.value.toLowerCase();
+            const filtered = allProducts.filter(item => {
+                const matchesCat = currentCategory === 'all' || item.category === currentCategory;
+                const matchesSearch = item.title.toLowerCase().includes(query);
+                return matchesCat && matchesSearch;
+            });
+            renderProducts(filtered);
+        }
+
+        searchInput.addEventListener('input', filterProducts);
+
+        function renderProducts(products) {
+            if (products.length === 0) {
+                wrapper.innerHTML = '<p>No products found...</p>';
+                return;
+            }
+
+            wrapper.innerHTML = products.map(item => `
+                <div class="box">
+                    <img src="${item.image}" class="photo" alt="${item.title}">
+                    <h3 class="title" title="${item.title}">${item.title}</h3>
+                    <p class="desc">${item.description}</p>
+                    <div class="card-footer">
+                        <span class="price">$${item.price.toFixed(2)}</span>
+                        <button class="click" data-id="${item.id}">Add to Cart</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        wrapper.addEventListener("click", (e) => {
+            if (e.target.classList.contains("click")) {
+                let id = e.target.dataset.id;
+                let item = allProducts.find(product => product.id == id);
+
+                if (korzina[id]) {
+                    korzina[id].qty++;
+                } else {
+                    korzina[id] = { ...item, qty: 1 };
+                }
+                showKorzina();
+            }
+        });
+
+        function showKorzina() {
+            localStorage.setItem('korzina', JSON.stringify(korzina));
+            const items = Object.values(korzina);
+            
+            let total = 0;
+            let totalCount = 0;
+
+            if (items.length === 0) {
+                korzinaItems.innerHTML = '<p class="empty-msg">Your cart is empty</p>';
+                document.querySelector("#total").textContent = "0.00";
+                document.querySelector("#item-count").textContent = "0 items";
+                return;
+            }
+
+            korzinaItems.innerHTML = items.map(item => {
+                let price = item.price * item.qty;
+                total += price;
+                totalCount += item.qty;
+
+                return `
+                    <div class="korzina-item">
+                        <img src="${item.image}" alt="${item.title}">
+                        <div class="item-info">
+                            <h4>${item.title}</h4>
+                            <p class="pricetovar">$${price.toFixed(2)}</p>
+                            <div class="controls">
+                                <button class="minus" data-id="${item.id}" title="Decrease">-</button>
+                                <span class="quantity">${item.qty}</span>
+                                <button class="plus" data-id="${item.id}" title="Increase">+</button>
+                                <button class="delete-btn" data-id="${item.id}" title="Remove">✕</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.querySelector("#total").textContent = total.toFixed(2);
+            document.querySelector("#item-count").textContent = `${totalCount} ${totalCount === 1 ? 'item' : 'items'}`;
+        }
+
+        korzinaItems.addEventListener("click", (e) => {
+            let id = e.target.dataset.id;
+            if (!id) return;
+
+            if (e.target.classList.contains("plus")) {
+                korzina[id].qty++;
+                showKorzina();
+            } else if (e.target.classList.contains("minus")) {
+                if (korzina[id].qty > 1) {
+                    korzina[id].qty--;
+                } else {
+                    delete korzina[id];
+                }
+                showKorzina();
+            } else if (e.target.classList.contains("delete-btn")) {
+                delete korzina[id];
+                showKorzina();
+            }
+        });
+
+        document.querySelector("#checkout").addEventListener("click", () => {
+            if (Object.keys(korzina).length === 0) {
+                alert("Please add items to your cart first!");
+                return;
+            }
+            alert("Order placed successfully! Total: $" + document.querySelector("#total").textContent);
+            korzina = {};
+            showKorzina();
+        });
+    </script>
+
+</body>
+</html>
